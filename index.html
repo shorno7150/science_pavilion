@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SCIENCE PAVILION</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0a0f2c, #020617);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #00eaff;
+      text-shadow: 0 0 15px #00eaff;
+    }
+
+    p {
+      color: #ccc;
+      margin: 10px 0 20px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #00eaff;
+      color: black;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #00eaff;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>SCIENCE PAVILION</h1>
+    <p>Welcome to the Future of Learning</p>
+
+    <button class="btn" onclick="goNext()">Continue</button>
+  </div>
+
+  <script>
+    function goNext() {
+      window.location.href = "form.html";
+    }
+  </script>
+
+</body>
+</html>

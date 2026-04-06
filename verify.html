@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Code - SCIENCE PAVILION</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0a0f2c, #020617);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      color: #00eaff;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      background: #00eaff;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00eaff;
+    }
+
+    #msg {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .error {
+      color: red;
+      animation: shake 0.3s;
+    }
+
+    .success {
+      color: lightgreen;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes shake {
+      0% {transform: translateX(0);}
+      25% {transform: translateX(-5px);}
+      50% {transform: translateX(5px);}
+      75% {transform: translateX(-5px);}
+      100% {transform: translateX(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Enter Your Code</h2>
+
+    <input type="text" id="code" placeholder="Enter Code">
+
+    <br>
+
+    <button class="btn" onclick="verifyCode()">Verify</button>
+
+    <p id="msg"></p>
+
+  </div>
+
+  <script>
+    function verifyCode() {
+      let code = document.getElementById("code").value;
+      let msg = document.getElementById("msg");
+
+      if(code === "112211") {
+        msg.innerText = "Verified Successfully! Redirecting...";
+        msg.className = "success";
+
+        setTimeout(() => {
+          window.location.href = "main.html";
+        }, 1500);
+
+      } else {
+        msg.innerText = "Wrong Code! Try again.";
+        msg.className = "error";
+      }
+    }
+  </script>
+
+</body>
+</html>

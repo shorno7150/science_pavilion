@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form - SCIENCE PAVILION</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0a0f2c, #020617);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #00eaff;
+    }
+
+    input {
+      width: 260px;
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    .btn {
+      padding: 10px 25px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 25px;
+      background: #00eaff;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #00eaff;
+    }
+
+    #msg {
+      margin-top: 10px;
+      color: lightgreen;
+      font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>Fill Your Information</h2>
+
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="text" id="class" placeholder="Class"><br>
+    <input type="text" id="school" placeholder="School Name"><br>
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <input type="text" id="guardian" placeholder="Guardian Number"><br>
+
+    <br>
+
+    <button class="btn" onclick="sendWhatsApp()">Get Code</button><br>
+    <button class="btn" onclick="goVerify()">I've Received Code</button>
+
+    <p id="msg"></p>
+
+  </div>
+
+  <script>
+    function sendWhatsApp() {
+      let name = document.getElementById("name").value;
+      let cls = document.getElementById("class").value;
+      let school = document.getElementById("school").value;
+      let phone = document.getElementById("phone").value;
+
+      if(name === "" || cls === "" || school === "" || phone === "") {
+        alert("Please fill all required fields!");
+        return;
+      }
+
+      let message = `Name: ${name}%0AClass: ${cls}%0ASchool: ${school}%0APhone: ${phone}%0A%0AGive me the code`;
+
+      let url = "https://wa.me/8801569137853?text=" + message;
+
+      window.open(url, "_blank");
+
+      document.getElementById("msg").innerText =
+        "Check WhatsApp and collect your code.";
+    }
+
+    function goVerify() {
+      window.location.href = "verify.html";
+    }
+  </script>
+
+</body>
+</html>
